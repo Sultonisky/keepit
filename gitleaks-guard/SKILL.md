@@ -44,9 +44,10 @@ see [`sensitive-catalog.md`](../sensitive-data-git/sensitive-catalog.md).
 |---|---|
 | [`sensitive-path-guard`](../sensitive-path-guard/SKILL.md) | Tracked dumps, `.env`, people xlsx/csv under bad paths |
 | This skill (gitleaks) | API keys, tokens, private keys (incl. OpenSSH/`ed25519` bodies), high-entropy secrets |
-| [`sensitive-data-git`](../sensitive-data-git/SKILL.md) | Policy + anonymized fixtures (PII that is not a secret regex hit) |
+| [`sensitive-data-git`](../sensitive-data-git/SKILL.md) + [`safe-demo-data`](../safe-demo-data/SKILL.md) | Policy + anonymized fixtures; **manual** review for plain emails/names hardcoded in committed source (gitleaks usually will not flag them) |
 
-Use all three when possible.
+Use all three when possible. Do not treat a green gitleaks run as proof that
+hardcoded DB-bound identities in source are safe.
 
 ## Minimal config
 
