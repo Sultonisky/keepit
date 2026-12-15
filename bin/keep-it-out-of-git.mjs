@@ -197,8 +197,10 @@ the coding agent for **this repo** must complete project-specific setup:
 4. Wire guards into *this* project's real workflow (merge CI steps if the repo
    already has \`ci-cd.yml\` / \`tests.yml\` instead of relying only on a new workflow)
 5. Adapt \`scripts/check-sensitive-paths.sh\` allow/block regexes to this tree
-6. Apply \`safe-demo-data\` to seeders/factories (fictional rows, production refuse,
-   passwords from env) — do not assume demo data was fixed by init
+6. Apply \`safe-demo-data\` to seeders/factories and any committed source that
+   supplies DB identities (fictional rows, production refuse, passwords +
+   DB-bound emails/names from env/private storage — not hardcoded literals) —
+   do not assume demo data was fixed by init
 7. Ask the human before overwriting existing AGENTS/CI/gitleaks they already tuned
 
 ### Private storage (not git)
@@ -221,7 +223,9 @@ ${storageLine}
 
 - Seeders/factories/fixtures: fictional only
 - Demo seeders must refuse production
-- Bootstrap passwords from env/config — never hardcode live secrets
+- Bootstrap passwords **and** DB-bound identities (emails/names that become DB
+  rows or identify real accounts) from env/private storage — never hardcode
+  live/ops values in committed source (path/gitleaks often miss plain emails)
 
 Skill details: \`.agents/skills/*/SKILL.md\` and \`templates.md\`.
 ${AGENTS_MARKER_END}
@@ -276,8 +280,10 @@ ${skippedList}
 6. **CI** — If \`ci-cd.yml\` / \`tests.yml\` already exist, **add steps there** (or
    keep additive \`sensitive-data.yml\`). Do not claim CI is missing without checking
    both the new workflow and existing pipelines.
-7. **Safe demo data** — Fix seeders/factories (fictional, refuse production, env
-   passwords). Init never rewrites app seeders.
+7. **Safe demo data** — Fix seeders/factories and any committed source that
+   supplies DB identities (fictional, refuse production, env passwords +
+   env/private-storage for DB-bound emails/names — no hardcoded ops identities).
+   Init never rewrites app seeders.
 8. **Copilot** — Follow \`.github/copilot-instructions.md\` Keep It Out of Git block.
 9. **User-private keys** — Never hunt/open/print SSH/VPS/deploy keys (\`id_ed25519\`,
    \`.pub\`, \`.ssh/\`) or live \`.env\` / cloud creds. Skip; use Actions secret names only.
@@ -358,7 +364,8 @@ Bootstrap may be incomplete if this repo already had AGENTS/CI/gitleaks.
    \`.agents/keep-it-out-of-git.INSTALL.json\` first.
 2. Do not assume every guard file was written — check INSTALL.json written vs skipped.
 3. Complete project-specific setup: private storage path, path-script regexes,
-   gitleaks, CI wiring into *existing* workflows if present, safe-demo-data for seeders.
+   gitleaks, CI wiring into *existing* workflows if present, safe-demo-data for
+   seeders and any source that hardcodes DB-bound emails/names.
 4. Skills live under \`.agents/skills/\` (sensitive-data-git, safe-demo-data,
    sensitive-path-guard, gitleaks-guard). Read those SKILL.md files when relevant.
 5. Ask before overwriting human-tuned AGENTS/CI/gitleaks.
