@@ -5,7 +5,9 @@
 | Bad | Good |
 |---|---|
 | Name/email copied from staging | `Sample User One` / `sample.user.one@example.com` |
-| Prod password in seeder source | `config('seeding.demo_user_password')` from local env |
+| Prod password in seeder source | Password from local env / env-backed config |
+| Real staff email hardcoded in committed source | `env('BOOTSTRAP_ADMIN_EMAIL')` — value only in local/VPS `.env` |
+| Hardcoded ops user list in git | JSON/list from env or gitignored private file; code only reads it |
 | Demo seeder runs on production deploy | `isProduction()` → throw; orchestrator skips demo |
 | `User::create` from tracked `customers_prod.csv` | Import command + gitignored private file |
 | Factory uses “real looking” national IDs from a dump | Documented fake pattern / Faker |
@@ -15,10 +17,8 @@
 **Good**
 
 ```php
-// config/seeding.php
-return [
-    'demo_user_password' => env('SEED_DEMO_USER_PASSWORD'),
-];
+// Env-backed value only (config may wrap env; never paste the secret)
+'demo_user_password' => env('SEED_DEMO_USER_PASSWORD'),
 ```
 
 ```php
@@ -27,7 +27,7 @@ if (app()->isProduction()) {
     throw new RuntimeException('Demo seeder must not run in production.');
 }
 
-$password = config('seeding.demo_user_password');
+$password = config('demo.demo_user_password');
 if (! is_string($password) || strlen($password) < 12) {
     throw new RuntimeException('Set SEED_DEMO_USER_PASSWORD in the local environment (minimum 12 characters).');
 }
@@ -61,19 +61,51 @@ if (config('app.env') !== 'production') {
 User::insert(json_decode(file_get_contents(base_path('data/users.json')), true));
 ```
 
-## Case B — bootstrap admin (documented exception)
+## Case B — bootstrap / ops accounts (documented exception)
 
 **Good**
 
-- Email/name may be configured (still prefer non-personal `admin@example.com` in OSS)
-- Password **only** from env/config (e.g. `SEED_BOOTSTRAP_PASSWORD`, min length enforced)
+- Email/name may be **configured via env or private storage** (still prefer
+  non-personal `admin@example.com` / `Sample…` placeholders in `.env.example`)
+- Password **only** from env (e.g. `SEED_BOOTSTRAP_PASSWORD`, min length enforced)
 - Skip create if user already exists
+- If the identity is also used at runtime (allowlists, protected accounts), keep
+  the same env/private source — still no committed real literal
 
 **Bad**
 
 ```php
+// Any committed file — both are wrong
 'password' => 'CompanyProdPassword2024!',
+'email' => 'alex.from.ops@company.com',
+'users' => [
+    ['name' => 'Alex Ops', 'email' => 'alex.from.ops@company.com', 'role' => 'admin'],
+],
 ```
+
+Path checks and gitleaks usually will **not** flag those emails. Agents must
+reject them in review the same way as a hardcoded password.
+
+## Case B2 — any committed source that feeds DB identities
+
+Hardcoded people data is unsafe whether it lives in a seeder, a config file,
+constants, YAML, a “settings” JSON, or a helper script. If the value becomes a
+DB row or identifies a real account, treat it as a PII/credential surface.
+
+**Good**
+
+```php
+'admin_email' => env('BOOTSTRAP_ADMIN_EMAIL'),
+'extra_users' => json_decode(env('BOOTSTRAP_EXTRA_USERS', '[]'), true) ?: [],
+```
+
+`.env.example` documents keys with fictional values; real people live only in
+local/VPS `.env` (or private storage).
+
+**Bad**
+
+Assume “only seeders/tests need anonymizing” and leave real emails in other
+committed files because “password already comes from env.”
 
 ## Case C — E2E user
 
@@ -114,6 +146,11 @@ Need data in the repo for demos/tests?
   └─ Fictional?
         ├─ Add Sample/Test or Faker rows
         ├─ Guard: refuse production
-        ├─ Secrets from env if any
+        ├─ Secrets + DB-bound identities from env / private storage
+        │     (never real literals in committed source)
         └─ Commit seeder/fixture — this is the safe path
+
+Reviewing a PR that supplies people to the DB (any file)?
+  └─ Scan for hardcoded emails/names/passwords that become DB rows
+        even if path/gitleaks is green
 ```
