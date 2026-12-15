@@ -40,11 +40,17 @@ Do **not** place real people or secret files under tracked `data/`, `tests/`,
 - Fully fictional test fixtures
 - `.env.example` (placeholders only)
 
-### Tests, factories, seeders
+### Tests, factories, seeders, and DB-bound identities
 
 - Use `Sample…` / `Test…` or Faker only — never production rows
 - Prefer fake codes `TST…` / `DEV…` unless asserting a product code-prefix
 - Demo seeders must not run in production without a documented exception
+- DB-bound identities (emails/names that land in the DB or identify real
+  accounts) and secrets come from env / private storage — never hardcode
+  real/ops values in committed source; `.env.example` uses fictional
+  placeholders only
+- Diff review covers **any** file that supplies those identities, not only
+  seeders/tests (path/gitleaks often miss plain emails)
 
 ### Logging / history
 
@@ -76,8 +82,10 @@ alwaysApply: true
 
 Follow the repo AGENTS.md sensitive-data policy: prefer gitignored local
 storage, never commit real people dumps or credentials, anonymize
-tests/factories/seeders (`Sample…` / `Test…` / Faker), redact identity fields
-from logs, and do not rewrite git history unless explicitly asked.
+tests/factories/seeders (`Sample…` / `Test…` / Faker), keep DB-bound
+emails/names in env/private storage (not hardcoded in committed source),
+redact identity fields from logs, and do not rewrite git history unless
+explicitly asked.
 ```
 
 ## Pull request template
@@ -94,6 +102,7 @@ Sensitive-data section only (if you already have a PR template):
 - [ ] No real people-data files, credentials, `bak/`, or hard-coded real PII
 - [ ] Sensitive operational files stay in gitignored local storage (not git)
 - [ ] New/changed tests & seeders use `Sample…` / `Test…` / Faker only
+- [ ] No real/ops emails or names hardcoded where they become DB rows — env/private storage only
 - [ ] Logs / audit diffs never include passwords, PINs, tokens, national IDs, or phones
 - [ ] Path blocklist / gitleaks (if present) still pass — allowlist changes are narrow and justified
 ```
@@ -115,7 +124,8 @@ Reuse the same `AGENTS.md` sensitive-data section (or this short form) in
 
 Never add real people data or credentials to the repository. Prefer gitignored
 local storage for imports and dumps. Tests and seeders must use fictional
-`Sample…` / `Test…` identities or Faker. Never log passwords, PINs, tokens,
-national IDs, or phone numbers. If secrets leak: rotate and remove from the
-tree; do not rewrite history unless explicitly requested.
+`Sample…` / `Test…` identities or Faker. DB-bound emails/names belong in env
+or private storage (not hardcoded in committed source). Never log passwords,
+PINs, tokens, national IDs, or phone numbers. If secrets leak: rotate and
+remove from the tree; do not rewrite history unless explicitly requested.
 ```

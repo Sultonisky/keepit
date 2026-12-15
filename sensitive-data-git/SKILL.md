@@ -3,10 +3,12 @@ name: sensitive-data-git
 description: >-
   Keep real people data, credentials, and dumps out of git across any domain
   (identity, auth secrets, financial, health, CRM, education, infra dumps);
-  prefer gitignored private storage; anonymize tests/factories/seeders; redact
-  logs. Use when committing, staging, writing fixtures, importing
-  CSV/Excel/JSON/SQL, reviewing PRs for PII/secrets, or when the user mentions
-  anonymize, sensitive data, private storage, or gitleaks.
+  prefer gitignored private storage; anonymize tests/factories/seeders; keep
+  DB-bound identities (emails/names that become rows or identify real accounts)
+  in env/private storage — not hardcoded in committed source; redact logs. Use
+  when committing, staging, writing fixtures, importing CSV/Excel/JSON/SQL,
+  reviewing PRs for PII/secrets, or when the user mentions anonymize, sensitive
+  data, private storage, or gitleaks.
 ---
 
 # Sensitive Data and Git
@@ -132,14 +134,22 @@ the file is fully anonymized / non-secret:
 - Fully fictional test fixtures
 - `.env.example` with placeholders only (no real secrets)
 
-## Tests, factories, seeders, fixtures
+## Tests, factories, seeders, fixtures — and any source that feeds the DB
 
 Summary (full how-to: [`safe-demo-data`](../safe-demo-data/SKILL.md)):
 
 - Use fictional identities only: `Sample…` / `Test…` labels or Faker/`fake()`
-- Demo seeders must refuse `production`; secrets from env/config, not literals
+- Demo seeders must refuse `production`
+- **Secrets and DB-bound identities** (emails, names, usernames that become DB
+  rows or identify real accounts) come from env / private storage — not string
+  literals in committed source (seeders, config, constants, YAML/JSON helpers,
+  scripts, etc.). `.env.example` may document keys with `@example.com` /
+  `Sample…` placeholders only
 - Prefer obvious fake codes (`TST…`, `DEV…`) unless asserting a product code-prefix
-- Before commit: scan the diff for real names, government IDs, phones, live keys
+- Before commit: scan the diff for real names, **emails**, government IDs,
+  phones, live keys — **anywhere** those values are supplied for persistence,
+  not only classic seeder/test paths. Path blocklists and gitleaks often miss
+  ordinary emails
 
 ## Logging and audit redaction
 
@@ -171,7 +181,9 @@ explicitly requests it.
 Before any commit or PR the user requests:
 
 - [ ] Staged set has no blocked people-data files
-- [ ] No hard-coded real PII in source, tests, or seeders
+- [ ] No hard-coded real PII in source, tests, seeders, or other committed files
+- [ ] No real/ops emails or names hardcoded where they become DB rows or identify
+      real accounts — use env/private storage
 - [ ] New fixtures use fictional identities only
 - [ ] No credential files (`.env`, SSH/VPS keys, tokens) staged
 - [ ] Agent did not open/print user-private keys or live secret files

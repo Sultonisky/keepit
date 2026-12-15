@@ -31,6 +31,7 @@ treat it as sensitive.
 | Cloud credential JSON / INI (AWS, GCP, Azure, etc.) | |
 | MFA seeds / TOTP secrets, SSH host keys | |
 | `.env`, `.env.*` (except documented `.env.example`) | |
+| **DB-bound identities** hardcoded in committed source (emails/names/usernames that become rows or protect/identify real accounts) | Not excused because the file is “config,” “constants,” or “not a seeder.” Use env / private storage; `.env.example` placeholders only. Path/gitleaks often miss these |
 
 ## 3. Financial and commercial
 
@@ -134,6 +135,7 @@ tmp/imports/  tmp/exports/  uploads/private/
 | IoT / mobile | Device + user join tables, crash logs with tokens |
 | Internal tools | “Temp” Excel from ops, Slack export zips, screenshot PNGs of dashboards |
 | VPS / deploy | Local `id_ed25519` / `id_ed25519.pub`, deploy keys “for CI” — use Actions secrets instead |
+| App bootstrap / account setup | Real staff emails/names hardcoded in any committed file that writes or protects DB accounts — put in env/private storage |
 
 ## Safe substitutes (all domains)
 
@@ -155,4 +157,9 @@ Is it real production / staging people or secret material?
   ├─ unsure → treat as sensitive; ask user or keep out of git
   └─ no, fully fictional / public reference
          → OK in git if docs/tests need it; still no live credentials
+
+Does committed source hardcode emails/names that become DB rows or identify real accounts?
+  ├─ real/ops people → move to env or private storage; code only reads them
+  ├─ fictional Sample… / @example.com demo defaults → OK
+  └─ “password is from env but email is still a hardcoded ops literal” → still reject the email
 ```

@@ -67,6 +67,25 @@ Crash archive with auth tokens in headers and device IDs joined to accounts.
 - **Do:** redact tokens before attaching to tickets; synthetic devices in tests
 - **Do not:** commit raw crash zips into the repo
 
+## Hardcoded DB-bound identities (often missed)
+
+Real emails/names in **any** committed source are still people data even when
+passwords already come from env. They become DB rows and often runtime identity
+checks — whether the file is a seeder, config, constants, YAML, or helper.
+
+```text
+# Bad — committed source
+'email' => 'alex.from.ops@company.com'
+'users' => [ ['email' => 'alex@company.com', ...] ]
+
+# Good — env / private storage; real values only in local/VPS .env
+'email' => env('BOOTSTRAP_ADMIN_EMAIL')
+# .env.example: BOOTSTRAP_ADMIN_EMAIL=sample.admin@example.com
+```
+
+Path blocklists and gitleaks usually will **not** catch this. Review every
+diff that supplies identities for the DB — not only seeders and tests.
+
 ## Factory / seed shapes
 
 ```text
@@ -107,11 +126,14 @@ Cloud credential JSON or API key committed last week.
 - `tests/fixtures/people_prod.json`, live `.env`, credential JSON
 - Docs screenshots of live dashboards with real names
 - “Sanitized” SQL dump that still has real emails
+- Real/ops emails or names hardcoded in committed source that write those
+  identities into the DB (or protect/identify real accounts)
 
 **Accept:**
 
 - `people_sample.json` with `Sample…` rows
-- `.env.example` with `YOUR_API_KEY=`
+- `.env.example` with `YOUR_API_KEY=` / `sample.admin@example.com`
+- Code that only reads identities from `env()` / private-storage loaders
 - Redacted screenshots / synthetic demos
 
 ## Naming conventions (suggested)
