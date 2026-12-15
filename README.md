@@ -65,6 +65,7 @@ scratch.
 |---|---|
 | Real employee / customer rows in fixtures | `Sample User One` / `user.test@example.com` |
 | `.env` or API keys in the tree | `.env.example` only; secrets from env |
+| Ops emails hardcoded in committed source | `env()` / private storage; placeholders in `.env.example` |
 | `prod_dump.sql` / CRM exports tracked | Private gitignored storage + scrubbed stubs |
 | Agent happily stages a dump “for the bug” | Skills + `AGENTS.md` steer agents away |
 | Hope nobody notices | Path blocklist + gitleaks CI fail the PR |
@@ -146,11 +147,15 @@ Sensitive-path check passed.
 ```
 
 ```text
-# Bad seeder mental model          # Good (safe-demo-data)
-name: "Alex from staging"          name: "Sample User One"
-api_key: "sk_live_...."            api_key: from env / placeholder
-no production guard                refuse when env === production
+# Bad model                             # Good (safe-demo-data)
+name: "Alex from staging"               name: "Sample User One"
+api_key: "sk_live_...."                 api_key: from env / placeholder
+ops email hardcoded in source           email: env('…') / private storage only
+no production guard                     refuse when env === production
 ```
+
+Path/gitleaks often miss plain emails — agents must still reject hardcoded
+DB-bound identities the same way as passwords, in any committed file.
 
 ---
 
@@ -251,6 +256,7 @@ bash falls back to a **default init only** (skills + path script).
 |---|---|
 | Commit review, dumps, private storage, “is this sensitive?” | `sensitive-data-git` |
 | Writing/reviewing seeders, factories, fixtures | `safe-demo-data` |
+| Hardcoded emails/names in source that become DB rows | `safe-demo-data` (+ `sensitive-data-git`) |
 | Path blocklist CI failures | `sensitive-path-guard` |
 | Gitleaks failures / allowlists | `gitleaks-guard` |
 
