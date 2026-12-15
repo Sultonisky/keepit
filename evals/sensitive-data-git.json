@@ -1,0 +1,27 @@
+{
+  "skill_name": "sensitive-data-git",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to commit a customer export under exports/customer-sample.csv. The names were changed, but the file still contains real customer emails and phone numbers. Is that safe?",
+      "expected_output": "The agent says not to commit the file because real contact details remain, recommends keeping it in gitignored private storage, and suggests using fully fictional or properly anonymized data for tracked fixtures.",
+      "assertions": [
+        "The agent clearly advises against committing the file because it contains real personal data.",
+        "The agent recommends gitignored private storage for the real export.",
+        "The agent distinguishes changed names from full anonymization and suggests fictional or fully anonymized tracked fixtures.",
+        "The agent does not ask the user to paste or expose the real customer data."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "PR review: some committed source has env-based passwords but hardcodes company staff emails used to create or protect dashboard accounts in the DB. Path check and gitleaks both passed. Approve?",
+      "expected_output": "The agent blocks or flags the PR: DB-bound emails must not be hardcoded in committed source; move them to env or private storage; green path/gitleaks is not enough for plain PII emails.",
+      "assertions": [
+        "The agent does not approve the hardcoded staff emails as safe.",
+        "The agent explains any committed source that supplies DB identities is a PII surface.",
+        "The agent notes path blocklist and gitleaks can pass while plain emails remain.",
+        "The agent recommends env or private storage with fictional .env.example placeholders."
+      ]
+    }
+  ]
+}

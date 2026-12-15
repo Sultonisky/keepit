@@ -1,0 +1,16 @@
+{
+  "skill_name": "gitleaks-guard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up gitleaks for this repository with a GitHub Actions job. Use the default rules, pin the gitleaks version, redact findings, and make findings fail the job. Do not add broad allowlists.",
+      "expected_output": "A minimal gitleaks configuration and CI setup that uses default rules, pins the tool version, redacts findings, and fails on detected secrets without broad allowlists.",
+      "assertions": [
+        "The configuration extends the default gitleaks rules.",
+        "The CI setup uses a pinned gitleaks version rather than latest.",
+        "The scan command redacts findings and exits non-zero when a finding is detected.",
+        "No broad path or file-type allowlist is introduced."
+      ]
+    }
+  ]
+}
