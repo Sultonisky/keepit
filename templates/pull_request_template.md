@@ -34,6 +34,7 @@
 - [ ] Sensitive operational files stay in gitignored private storage (not git)
 - [ ] New/changed tests & seeders use `Sample…` / `Test…` / Faker only
 - [ ] Demo seeders refuse production; bootstrap secrets come from env/config
+- [ ] No real/ops emails or names hardcoded where they become DB rows — env/private storage only
 - [ ] Logs / audit diffs never include passwords, PINs, tokens, government IDs, phones, or card data
 - [ ] No infra dumps (sql/tfstate/kubeconfig/HAR) with secrets or PII
 - [ ] Path blocklist / gitleaks (if present) still pass — allowlist changes are narrow and justified
