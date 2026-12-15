@@ -27,6 +27,7 @@
 - [ ] Sensitive operational files stay in gitignored private storage (not git)
 - [ ] New/changed examples use `Sample…` / `Test…` / Faker only
 - [ ] Demo seeder guidance includes production refuse + env-based secrets
+- [ ] Guidance rejects hardcoded DB-bound emails/names in committed source (env/private storage)
 - [ ] Logs / docs never include passwords, PINs, tokens, government IDs, phones, or card data
 - [ ] No infra dumps (sql/tfstate/kubeconfig/HAR) with secrets or PII
 - [ ] No product-specific fingerprints from private source repos
