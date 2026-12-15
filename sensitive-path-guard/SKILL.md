@@ -51,7 +51,7 @@ Private-dir block patterns are **stack-agnostic defaults** (Laravel
 |---|---|
 | This skill (path script) | Tracked dumps, `.env`, `bak/`, credential filenames |
 | `gitleaks-guard` | Secret **content** in any tracked file |
-| `sensitive-data-git` | Policy: where to store data, anonymize fixtures, log redaction |
+| `sensitive-data-git` + `safe-demo-data` | Policy: where to store data, anonymize fixtures, log redaction; **manual** review for hardcoded DB-bound emails/names in committed source (paths alone will not catch them) |
 
 ## Install the script
 
