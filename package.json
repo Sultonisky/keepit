@@ -8,7 +8,7 @@
     "access": "public"
   },
   "bin": {
-    "keepit": "./bin/keep-it-out-of-git.mjs"
+    "keepit": "bin/keep-it-out-of-git.mjs"
   },
   "files": [
     "bin",
