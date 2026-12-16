@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Keep It Out of Git — project installer (preferred entry via npx).
+ * Keepit — project installer (preferred entry via npx).
  *
  * Usage:
- *   npx github:Sultonisky/keep-it-out-of-git init [options]
+ *   npx github:Sultonisky/keepit init [options]
  *   npx keep-it-out-of-git init [options]   # after npm publish
  */
 
@@ -38,10 +38,10 @@ function packVersion() {
 }
 
 function printHelp() {
-  console.log(`Keep It Out of Git — installer (v${packVersion()})
+  console.log(`Keepit — installer (v${packVersion()})
 
 Preferred (bust cache if re-testing):
-  npx --yes github:Sultonisky/keep-it-out-of-git@main init
+  npx --yes github:Sultonisky/keepit@main init
 
 Alternate (Unix / Git Bash):
   ./install.sh init [options]
@@ -62,7 +62,7 @@ Default init / update (portable core):
   .agents/keep-it-out-of-git.INSTALL.json     (what this run wrote/skipped)
 
 Update (recommended for existing installs):
-  npx --yes github:Sultonisky/keep-it-out-of-git@main update
+  npx --yes github:Sultonisky/keepit@main update
 
 Options:
   --minimal      Skills + path script only
@@ -180,7 +180,7 @@ function extractPrivateStorageLine(agentsMarkdown) {
 function agentsBlock(privateStorageLine) {
   const storageLine = privateStorageLine || defaultPrivateStorageLine();
   return `${AGENTS_MARKER_START}
-## Keep It Out of Git
+## Keepit
 
 People data and secrets do not belong in git. Demo seeders/fixtures may stay in
 git only when fictional and environment-guarded.
@@ -242,7 +242,7 @@ function postInstallDoc({ minimal, written, skipped, version }) {
       ? skipped.map((p) => `- ${p}`).join("\n")
       : "- (none skipped)";
 
-  return `# Keep It Out of Git — post-install setup (for coding agents)
+  return `# Keepit — post-install setup (for coding agents)
 
 **Status: bootstrap only — not fully configured until you finish this checklist.**
 
@@ -271,7 +271,7 @@ ${skippedList}
 1. **Verify install freshness** — Read INSTALL.json. If \`packVersion\` is older than
    upstream or written[] lacks gitleaks/AGENTS/CI while profile is portable core,
    ask human to re-run:
-   \`npx --yes github:Sultonisky/keep-it-out-of-git@main init --force\`
+   \`npx --yes github:Sultonisky/keepit@main init --force\`
 2. **Inventory** — Confirm which guards exist on disk (not from memory/prior chats).
 3. **Private storage** — Set the real gitignored path in \`AGENTS.md\`.
 4. **Path script** — Adapt regexes; run \`bash scripts/check-sensitive-paths.sh\`
@@ -284,7 +284,7 @@ ${skippedList}
    supplies DB identities (fictional, refuse production, env passwords +
    env/private-storage for DB-bound emails/names — no hardcoded ops identities).
    Init never rewrites app seeders.
-8. **Copilot** — Follow \`.github/copilot-instructions.md\` Keep It Out of Git block.
+8. **Copilot** — Follow \`.github/copilot-instructions.md\` Keepit block.
 9. **User-private keys** — Never hunt/open/print SSH/VPS/deploy keys (\`id_ed25519\`,
    \`.pub\`, \`.ssh/\`) or live \`.env\` / cloud creds. Skip; use Actions secret names only.
 10. **Commit** — \`git add\` + PR; ask before force-overwriting tuned files.
@@ -296,7 +296,7 @@ ${skippedList}
 - \`.agents/skills/sensitive-path-guard/SKILL.md\`
 - \`.agents/skills/gitleaks-guard/SKILL.md\`
 
-Pack upstream: https://github.com/Sultonisky/keep-it-out-of-git
+Pack upstream: https://github.com/Sultonisky/keepit
 `;
 }
 
@@ -356,7 +356,7 @@ function writeAgentsMd(target, opts) {
 
 function copilotBlock() {
   return `${COPILOT_MARKER_START}
-## Keep It Out of Git (required follow-up)
+## Keepit (required follow-up)
 
 Bootstrap may be incomplete if this repo already had AGENTS/CI/gitleaks.
 
@@ -498,7 +498,7 @@ function initProject(args) {
   const written = [];
   const skipped = [];
 
-  console.log(`Keep It Out of Git — init`);
+  console.log(`Keepit — init`);
   console.log(`target: ${target}`);
   console.log(`pack:   ${PACK_ROOT}`);
   console.log(
@@ -669,12 +669,12 @@ ${expectCore.map((p) => `  - ${p}`).join("\n")}
 
 Human next steps:
   1. Re-test with cache bust if artifacts missing:
-       npx --yes github:Sultonisky/keep-it-out-of-git@main init
+       npx --yes github:Sultonisky/keepit@main init
   2. Ask your coding agent to finish POST_INSTALL for this repo
   3. git add + commit/PR the files you want to keep
   4. Optional: init --cursor   and/or   init --pr
 
-Manual guide: https://github.com/Sultonisky/keep-it-out-of-git#install
+Manual guide: https://github.com/Sultonisky/keepit#install
 `);
 }
 
@@ -700,7 +700,7 @@ function main() {
   if (args.command === "update") {
     // Refresh managed pack files without requiring users to delete/reinstall.
     args.force = true;
-    console.log("Keep It Out of Git — update (refresh managed files with --force)\n");
+    console.log("Keepit — update (refresh managed files with --force)\n");
     initProject(args);
     return;
   }

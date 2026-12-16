@@ -1,7 +1,7 @@
-# Keep It Out of Git
+# Keepit
 
 <p align="center">
-  <img src="./docs/assets/hero-product.jpg" alt="Keep It Out of Git — agent skills + CI guards for PII and secrets" width="920" />
+  <img src="./docs/assets/hero-product.jpg" alt="Keepit — agent skills + CI guards for PII and secrets" width="920" />
 </p>
 
 **People data and secrets do not belong in git.**  
@@ -38,7 +38,7 @@ repo enforces them even when someone forgets.
 
 ```bash
 # 1) install portable core into your project
-npx --yes github:Sultonisky/keep-it-out-of-git@main init
+npx --yes github:Sultonisky/keepit@main init
 
 # 2) catch a tracked dump / .env / private path
 bash scripts/check-sensitive-paths.sh
@@ -167,18 +167,18 @@ Preferred path first. Any method works.
 
 ```bash
 # from your project root — portable core (recommended)
-npx --yes github:Sultonisky/keep-it-out-of-git@main init
+npx --yes github:Sultonisky/keepit@main init
 ```
 
 Use `@main` + `--yes` when re-testing so npx does not reuse a stale cache.
 
 ```bash
-npx github:Sultonisky/keep-it-out-of-git init --cursor
-npx github:Sultonisky/keep-it-out-of-git init --pr
-npx github:Sultonisky/keep-it-out-of-git init --all
-npx github:Sultonisky/keep-it-out-of-git init --minimal
-npx github:Sultonisky/keep-it-out-of-git init --dry-run
-npx github:Sultonisky/keep-it-out-of-git --help
+npx github:Sultonisky/keepit init --cursor
+npx github:Sultonisky/keepit init --pr
+npx github:Sultonisky/keepit init --all
+npx github:Sultonisky/keepit init --minimal
+npx github:Sultonisky/keepit init --dry-run
+npx github:Sultonisky/keepit --help
 ```
 
 ### Update an existing install
@@ -188,7 +188,7 @@ files:
 
 ```bash
 # from the project that already ran init
-npx --yes github:Sultonisky/keep-it-out-of-git@main update
+npx --yes github:Sultonisky/keepit@main update
 ```
 
 `update` = `init --force` for pack-managed paths (skills, path script, marker
@@ -196,7 +196,7 @@ blocks, starter gitleaks/CI/POST_INSTALL). It does **not** delete your app code.
 
 | Preserved | Overwritten / refreshed |
 |---|---|
-| Your app source, existing `ci-cd.yml`, filled **This repo uses** path in AGENTS | `.agents/skills/*`, `scripts/check-sensitive-paths.sh`, Keep It Out of Git marker blocks, starter `gitleaks.toml` / `sensitive-data.yml` if present |
+| Your app source, existing `ci-cd.yml`, filled **This repo uses** path in AGENTS | `.agents/skills/*`, `scripts/check-sensitive-paths.sh`, Keepit marker blocks, starter `gitleaks.toml` / `sensitive-data.yml` if present |
 
 If you previously passed `--cursor` / `--pr` / `--all`, pass the same flags again
 on `update`. Then re-read `POST_INSTALL.md` / `INSTALL.json` and commit the diff.
@@ -221,9 +221,9 @@ After npm publish you can also use `npx keep-it-out-of-git init`.
 ### Alternate — `install.sh` (Unix / Git Bash)
 
 ```bash
-git clone https://github.com/Sultonisky/keep-it-out-of-git.git
+git clone https://github.com/Sultonisky/keepit.git
 cd your-project
-bash /path/to/keep-it-out-of-git/install.sh init --cursor
+bash /path/to/keepit/install.sh init --cursor
 ```
 
 If Node is available, the script delegates to the same CLI as npx. Without Node,

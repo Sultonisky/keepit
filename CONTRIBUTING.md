@@ -1,4 +1,4 @@
-# Contributing to Keep It Out of Git
+# Contributing to Keepit
 
 Thanks for helping keep people data and secrets out of git.
 
@@ -25,8 +25,8 @@ Thanks for helping keep people data and secrets out of git.
 ## Development setup
 
 ```bash
-git clone https://github.com/Sultonisky/keep-it-out-of-git.git
-cd keep-it-out-of-git
+git clone https://github.com/Sultonisky/keepit.git
+cd keepit
 ```
 
 No build step for skills. The installer is plain Node (`bin/keep-it-out-of-git.mjs`)

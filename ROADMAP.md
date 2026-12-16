@@ -1,4 +1,4 @@
-# Roadmap — Keep It Out of Git
+# Keepit Roadmap
 
 ## Now (v1) — portable core + friendly Cursor/Copilot paths
 

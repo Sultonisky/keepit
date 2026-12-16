@@ -27,12 +27,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sultonisky/keep-it-out-of-git.git"
+    "url": "git+https://github.com/Sultonisky/keepit.git"
   },
   "bugs": {
-    "url": "https://github.com/Sultonisky/keep-it-out-of-git/issues"
+    "url": "https://github.com/Sultonisky/keepit/issues"
   },
-  "homepage": "https://github.com/Sultonisky/keep-it-out-of-git#readme",
+  "homepage": "https://github.com/Sultonisky/keepit#readme",
   "keywords": [
     "agents",
     "skills",

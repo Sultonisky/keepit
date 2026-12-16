@@ -1,6 +1,6 @@
 # Security Policy
 
-Keep It Out of Git exists to reduce accidental leaks of people data and secrets.
+Keepit exists to reduce accidental leaks of people data and secrets.
 Please help us practice what we preach.
 
 ## Supported versions

@@ -12,7 +12,7 @@ description: >-
 
 # Safe Demo Data (in git)
 
-Keep It Out of Git is not “never commit any data.” It is:
+Keepit is not “never commit any data.” It is:
 
 1. **Never** commit real people data or live secrets
 2. **Do** commit fictional seeders / factories / fixtures so demos stay

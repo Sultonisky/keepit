@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keep It Out of Git — alternate installer (Unix / Git Bash / curl).
+# Keepit — alternate installer (Unix / Git Bash / curl).
 # Preferred entry for most users: npx (cross-platform). See README.
 set -euo pipefail
 
@@ -7,9 +7,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # If this script was curled into bash without a checkout, clone a temp copy.
 if [[ ! -f "$ROOT/bin/keep-it-out-of-git.mjs" ]]; then
-  echo "install.sh must run from a keep-it-out-of-git checkout,"
+  echo "install.sh must run from a Keepit repository checkout,"
   echo "or use the preferred installer:"
-  echo "  npx github:Sultonisky/keep-it-out-of-git init"
+  echo "  npx github:Sultonisky/keepit init"
   exit 1
 fi
 
@@ -19,8 +19,8 @@ fi
 
 echo "Node.js not found — using bash fallback (skills + path script only)."
 echo "For full portable core / updates, prefer:"
-echo "  npx --yes github:Sultonisky/keep-it-out-of-git@main init"
-echo "  npx --yes github:Sultonisky/keep-it-out-of-git@main update"
+echo "  npx --yes github:Sultonisky/keepit@main init"
+echo "  npx --yes github:Sultonisky/keepit@main update"
 echo
 
 TARGET="${PWD}"
@@ -37,7 +37,7 @@ while [[ $# -gt 0 ]]; do
     --cursor) CURSOR=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --all|--agents-md|--pr|--gitleaks|--ci)
-      echo "Flag '$1' requires Node. Prefer: npx github:Sultonisky/keep-it-out-of-git init $1"
+      echo "Flag '$1' requires Node. Prefer: npx github:Sultonisky/keepit init $1"
       shift
       ;;
     *) echo "Unknown option: $1"; exit 1 ;;
@@ -46,7 +46,7 @@ done
 
 if [[ "$CMD" != "init" ]]; then
   echo "Bash fallback only supports: init"
-  echo "Prefer: npx github:Sultonisky/keep-it-out-of-git $CMD"
+  echo "Prefer: npx github:Sultonisky/keepit $CMD"
   exit 1
 fi
 
@@ -84,7 +84,7 @@ copy_file() {
   echo "wrote $dest"
 }
 
-echo "Keep It Out of Git — init (bash fallback)"
+echo "Keepit — init (bash fallback)"
 echo "target: $TARGET"
 mkdir -p "$TARGET/.agents/skills"
 
@@ -105,4 +105,4 @@ copy_file \
 
 echo
 echo "Next: fill AGENTS.md private path; run bash scripts/check-sensitive-paths.sh"
-echo "Full options: npx github:Sultonisky/keep-it-out-of-git init --help"
+echo "Full options: npx github:Sultonisky/keepit init --help"

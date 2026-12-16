@@ -47,7 +47,7 @@ frames = []
 durations = []
 
 img, d = frame_base("npx init — portable core", 1)
-d.text((60, 116), "$ npx --yes github:Sultonisky/keep-it-out-of-git@main init", fill=FG, font=font_sm)
+d.text((60, 116), "$ npx --yes github:Sultonisky/keepit@main init", fill=FG, font=font_sm)
 for i, line in enumerate(
     [
         ("wrote  .agents/skills/*", MUTED),
