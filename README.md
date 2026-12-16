@@ -296,6 +296,7 @@ bash falls back to a **default init only** (skills + path script).
 | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Community standards |
 | [SECURITY.md](./SECURITY.md) | Private vulnerability / leak reporting |
 | [ROADMAP.md](./ROADMAP.md) | What’s next |
+| [docs/pre-publish-checklist.md](./docs/pre-publish-checklist.md) | npm package rehearsal and release checklist |
 
 Issues and PRs welcome — catalog gaps, path false positives/negatives, stack
 presets, and agent/tool feedback. Keep contributions generic; never add real

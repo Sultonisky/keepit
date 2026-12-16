@@ -17,6 +17,7 @@
     "sensitive-path-guard",
     "gitleaks-guard",
     "templates",
+    "docs/pre-publish-checklist.md",
     "install.sh",
     "README.md",
     "LICENSE",
