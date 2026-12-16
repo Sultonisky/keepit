@@ -4,7 +4,7 @@
  *
  * Usage:
  *   npx github:Sultonisky/keepit init [options]
- *   npx keep-it-out-of-git init [options]   # after npm publish
+ *   npx @sultonisky/keepit init [options]   # after npm publish
  */
 
 import fs from "node:fs";
@@ -40,7 +40,10 @@ function packVersion() {
 function printHelp() {
   console.log(`Keepit — installer (v${packVersion()})
 
-Preferred (bust cache if re-testing):
+After npm publish:
+  npx --yes @sultonisky/keepit init
+
+Available now from GitHub:
   npx --yes github:Sultonisky/keepit@main init
 
 Alternate (Unix / Git Bash):
@@ -62,6 +65,7 @@ Default init / update (portable core):
   .agents/keep-it-out-of-git.INSTALL.json     (what this run wrote/skipped)
 
 Update (recommended for existing installs):
+  npx --yes @sultonisky/keepit@latest update   (after npm publish)
   npx --yes github:Sultonisky/keepit@main update
 
 Options:

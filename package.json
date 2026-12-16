@@ -1,11 +1,14 @@
 {
-  "name": "keep-it-out-of-git",
+  "name": "@sultonisky/keepit",
   "version": "0.1.7",
   "description": "Keep people data and secrets out of git — agent skills + project installer",
   "license": "MIT",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
-    "keep-it-out-of-git": "./bin/keep-it-out-of-git.mjs"
+    "keepit": "./bin/keep-it-out-of-git.mjs"
   },
   "files": [
     "bin",
@@ -45,7 +48,7 @@
     "copilot"
   ],
   "scripts": {
-    "keep-it-out-of-git": "node ./bin/keep-it-out-of-git.mjs",
+    "keepit": "node ./bin/keep-it-out-of-git.mjs",
     "test:installer": "node ./bin/keep-it-out-of-git.mjs init --dry-run --all"
   }
 }

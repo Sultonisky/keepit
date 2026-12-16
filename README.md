@@ -163,22 +163,29 @@ DB-bound identities the same way as passwords, in any committed file.
 
 Preferred path first. Any method works.
 
-### Preferred — `npx` (Windows / macOS / Linux, Node 18+)
+### Preferred — npm (Windows / macOS / Linux, Node 18+; after first publish)
 
 ```bash
 # from your project root — portable core (recommended)
+npx --yes @sultonisky/keepit init
+```
+
+Until the first npm release, install directly from GitHub:
+
+```bash
 npx --yes github:Sultonisky/keepit@main init
 ```
 
-Use `@main` + `--yes` when re-testing so npx does not reuse a stale cache.
+Use `@main` + `--yes` when re-testing the GitHub install so npx does not reuse
+a stale cache.
 
 ```bash
-npx github:Sultonisky/keepit init --cursor
-npx github:Sultonisky/keepit init --pr
-npx github:Sultonisky/keepit init --all
-npx github:Sultonisky/keepit init --minimal
-npx github:Sultonisky/keepit init --dry-run
-npx github:Sultonisky/keepit --help
+npx --yes @sultonisky/keepit init --cursor
+npx --yes @sultonisky/keepit init --pr
+npx --yes @sultonisky/keepit init --all
+npx --yes @sultonisky/keepit init --minimal
+npx --yes @sultonisky/keepit init --dry-run
+npx --yes @sultonisky/keepit --help
 ```
 
 ### Update an existing install
@@ -187,7 +194,10 @@ npx github:Sultonisky/keepit --help
 files:
 
 ```bash
-# from the project that already ran init
+# after the first npm release
+npx --yes @sultonisky/keepit update
+
+# until then, use the GitHub source
 npx --yes github:Sultonisky/keepit@main update
 ```
 
@@ -215,8 +225,6 @@ Files from `init` start **untracked** — `git add` + commit/PR them so CI can r
 
 On Windows, run the path script via **Git Bash or WSL** (`bash` is not always on
 PATH in PowerShell).
-
-After npm publish you can also use `npx keep-it-out-of-git init`.
 
 ### Alternate — `install.sh` (Unix / Git Bash)
 

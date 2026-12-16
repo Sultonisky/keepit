@@ -33,7 +33,7 @@ Cursor/Copilot get smoother presets without locking others out.
 - [ ] Clearer “minimal vs strict” allow/block presets
 - [ ] Feedback-driven wording fixes in `SKILL.md` / templates
 - [ ] Keep Cursor/Copilot template snippets in sync with the core (no policy fork)
-- [ ] Publish `keep-it-out-of-git` to npm (so `npx keep-it-out-of-git` works without GitHub URL)
+- [ ] Publish `@sultonisky/keepit` to npm (so `npx @sultonisky/keepit` works without GitHub URL)
 - [x] Installer `update` command (refresh managed files; preserve AGENTS private-storage line)
 - [ ] Smarter update: merge local path-script regex customizations instead of full overwrite
 
