@@ -50,7 +50,7 @@ if [[ "$CMD" != "init" ]]; then
   exit 1
 fi
 
-SKILLS=(sensitive-data-git safe-demo-data sensitive-path-guard gitleaks-guard)
+SKILLS=(sensitive-data-git safe-demo-data sensitive-path-guard gitleaks-guard server-credentials)
 
 copy_dir() {
   local src="$1" dest="$2"
