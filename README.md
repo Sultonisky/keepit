@@ -82,7 +82,7 @@ scratch.
 
 | Written | You get |
 |---|---|
-| `.agents/skills/*` | Four skills agents can load |
+| `.agents/skills/*` | Five skills agents can load |
 | `scripts/check-sensitive-paths.sh` | Tracked-path blocklist plus PPK/PEM filename checks across the working tree and Git history |
 | `AGENTS.md` block | Documented private path + guard checklist |
 | `.github/copilot-instructions.md` block | Copilot-specific repository instructions and policy wiring |
@@ -99,10 +99,10 @@ Optional flags also copy skills into `.cursor/skills/` and/or a PR template.
 
 ---
 
-## How the four skills fit
+## How the five skills fit
 
 <p align="center">
-  <img src="./docs/assets/skill-pack-flow.png" alt="sensitive-data-git and safe-demo-data as policy; sensitive-path-guard and gitleaks-guard as enforcement" width="920" />
+  <img src="./docs/assets/skill-pack-flow.png" alt="Keepit's data and secret policy skills, path guard, and secret scanner; server-credentials adds focused VPS/server-auth guidance" width="920" />
 </p>
 
 ```mermaid
@@ -110,6 +110,7 @@ flowchart TB
   subgraph policy ["Policy — teach agents"]
     A["sensitive-data-git<br/>KEEP OUT: real PII / secrets / dumps"]
     B["safe-demo-data<br/>SAFE IN: fictional seeders + env guards"]
+    E["server-credentials<br/>NEVER HARDCODE: VPS/server secrets"]
   end
   subgraph enforce ["Enforcement — fail closed"]
     C["sensitive-path-guard<br/>block tracked paths + PPK/PEM names"]
@@ -119,6 +120,8 @@ flowchart TB
   A --> D
   B --> C
   B --> D
+  E --> C
+  E --> D
 ```
 
 | Skill | Role |
@@ -127,6 +130,7 @@ flowchart TB
 | [`safe-demo-data`](./safe-demo-data/) | What may stay **in**: seeders/factories/fixtures with guards |
 | [`sensitive-path-guard`](./sensitive-path-guard/) | `check-sensitive-paths.sh` tracked-path blocklist + PPK/PEM checks |
 | [`gitleaks-guard`](./gitleaks-guard/) | gitleaks config, CI, allowlist hygiene, triage |
+| [`server-credentials`](./server-credentials/) | Server/VPS credential handling and safe deployment references |
 
 Predictive across domains (identity, auth, finance, health, CRM, education,
 infra) — not one product shape.
@@ -267,6 +271,7 @@ bash falls back to a **default init only** (skills + path script).
 | Hardcoded emails/names in source that become DB rows | `safe-demo-data` (+ `sensitive-data-git`) |
 | Path blocklist CI failures | `sensitive-path-guard` |
 | Gitleaks failures / allowlists | `gitleaks-guard` |
+| VPS/server credentials in deploy code, containers, or CI | `server-credentials` (+ `gitleaks-guard`) |
 
 ---
 
