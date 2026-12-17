@@ -14,7 +14,9 @@ bash scripts/check-sensitive-paths.sh
 ## Stack / product blocked patterns (examples)
 
 Starter script already blocks common private dirs, dumps, keys, and ops
-artifacts across domains. Add product-specific paths only when needed:
+artifacts across domains. It also checks PPK/PEM filenames in the entire
+working tree and reachable Git history without printing paths or reading
+contents. Add product-specific paths only when needed:
 
 ```bash
 # Monorepo app private dirs
@@ -95,6 +97,7 @@ application tests.
 - Script: `scripts/check-sensitive-paths.sh`
 - Run locally before commits that touch data/tests/storage paths
 - CI `sensitive-data` job runs this script + gitleaks
+- Keep PPK/PEM files entirely outside the repo (including ignored paths)
 - Keep real dumps under gitignored storage; allowlist only anonymized stubs
 ```
 
@@ -106,6 +109,7 @@ Path-only lines if you already have a PR template:
 
 ```markdown
 - [ ] No new tracked dumps, `.env`, credential JSON, or `bak/` paths
+- [ ] No PPK/PEM files anywhere in the working tree, index, or Git history
 - [ ] Path-check script still passes (`bash scripts/check-sensitive-paths.sh`)
 - [ ] Any new allowlist regex is narrow and documented
 ```

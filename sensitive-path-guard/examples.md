@@ -69,6 +69,20 @@ Fix:
 
 Gitleaks (content scan) should also catch OpenSSH private key bodies even if renamed.
 
+## Failure: PPK/PEM file present locally or in Git history
+
+The path guard reports only a count and withholds file paths. It checks names
+only; agents must not search for, open, or print key contents.
+
+1. Keep PPK/PEM files entirely outside the repository, including ignored folders.
+2. Remove any staged copy from the Git index and add case-insensitive PPK/PEM
+   patterns to `.gitignore` as a backstop.
+3. If the file was committed or pushed, follow the incident policy and rotate
+   credentials as appropriate. Do not rewrite history unless explicitly asked.
+4. Rerun `bash scripts/check-sensitive-paths.sh` and gitleaks.
+
+Never allowlist these paths or move them to gitignored storage inside the repo.
+
 ## Intentional stub needs allowlist
 
 Repo must track anonymized `data/reference_stub.json`.

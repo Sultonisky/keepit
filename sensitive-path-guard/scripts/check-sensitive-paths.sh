@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fail if git-tracked paths look like real people data, secrets, or local backups.
+# Block sensitive tracked paths and PPK/PEM names in the worktree and Git history.
 # Copy into a target repo as scripts/check-sensitive-paths.sh and adapt regexes.
 # Patterns are predictive across domains (not HR-only). Extend from AGENTS.md.
 set -euo pipefail
@@ -22,14 +22,14 @@ blocked_regexes=(
   'service[-_]?account.*\.json$'
   'credentials\.json$'
   '(^|/).*credentials.*\.(json|ini|yml|yaml)$'
-  '\.(pem|p12|pfx)$'
+  '\.(p12|pfx)$'
   # SSH / VPS / deploy keys — private AND public stay out of git
   # (use GitHub Actions secrets / local SSH agent; never commit "just the .pub")
   '(^|/)\.ssh/'
   '(^|/)id_(rsa|ed25519|ecdsa|dsa)(|\.pub)$'
   '(^|/).*_(rsa|ed25519|ecdsa|dsa)(|\.pub)$'
   '(^|/)(deploy|vps|server|github|ci|actions?)[_-]?.*(key|ssh)(|\.pub)$'
-  '(^|/).*ed25519.*\.(key|pem|pub)$'
+  '(^|/).*ed25519.*\.(key|pub)$'
   '(^|/)\.kube/config$'
   'kubeconfig'
   '\.tfstate(|\.backup)$'
@@ -81,10 +81,45 @@ while IFS= read -r path; do
   done
 done < <(git ls-files -z | tr '\0' '\n')
 
+# PPK/PEM files are forbidden even when untracked or ignored. Inspect names
+# only; never read key contents or print their paths.
+local_key_file_count="$(
+  find "$root" -name .git -prune -o \( -type f -o -type l \) \
+    \( -iname '*.pem' -o -iname '*.ppk' \) -print |
+    awk 'END { print NR + 0 }'
+)"
+if [[ "$local_key_file_count" -gt 0 ]]; then
+  echo "BLOCKED local key-file paths: $local_key_file_count PPK/PEM file(s) found; paths withheld."
+  fail=1
+fi
+
+# Check index paths too, including staged additions whose working files are gone.
+index_key_file_count="$(
+  git ls-files -z |
+    tr '\0' '\n' |
+    awk 'tolower($0) ~ /\.(pem|ppk)$/ { count++ } END { print count + 0 }'
+)"
+if [[ "$index_key_file_count" -gt 0 ]]; then
+  echo "BLOCKED Git index key-file paths: $index_key_file_count PPK/PEM file(s) found; paths withheld."
+  fail=1
+fi
+
+# Check names in reachable history without exposing file contents or paths.
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  history_key_file_count="$(
+    git log --all --format= --name-only --no-renames |
+      awk 'tolower($0) ~ /\.(pem|ppk)$/ { count++ } END { print count + 0 }'
+  )"
+  if [[ "$history_key_file_count" -gt 0 ]]; then
+    echo "BLOCKED Git history key-file paths: $history_key_file_count PPK/PEM occurrence(s) found; paths withheld."
+    fail=1
+  fi
+fi
+
 if [[ "$fail" -ne 0 ]]; then
   echo
-  echo "Sensitive-path check failed. Keep real people data, credentials, and bak/ out of git."
-  echo "Prefer gitignored private storage (see AGENTS.md for this repo's path)."
+  echo "Sensitive-path check failed. Keep PPK/PEM files outside the repo and other sensitive files out of git."
+  echo "For PPK/PEM findings, do not inspect contents; remove them from the repo and follow incident policy for Git history."
   exit 1
 fi
 
