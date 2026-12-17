@@ -24,6 +24,15 @@ or `var/private/`; unknown stack `storage/private/` or `.data/private/`.
 
 Do **not** place real people or secret files under tracked `data/`, `tests/`,
 `public/`, or docs. Never force-add gitignored storage files.
+PPK/PEM files are stricter: keep them entirely outside the repository, even
+when ignored. Add case-insensitive patterns to `.gitignore` as a backstop only:
+
+```gitignore
+*.pem
+*.[Pp][Ee][Mm]
+*.ppk
+*.[Pp][Pp][Kk]
+```
 
 ### Never commit (examples — not exhaustive)
 
@@ -31,6 +40,8 @@ Do **not** place real people or secret files under tracked `data/`, `tests/`,
 - Financial or health payloads naming real individuals
 - Seed/snapshot JSON with real identities or live secrets
 - `.env*`, private keys, tokens, cloud credential JSON, tfstate, kubeconfigs
+- Any `*.ppk` or `*.pem` file (including certificates/public material), even in
+  ignored paths; never inspect their contents
 - SSH/VPS/deploy key pairs (`id_ed25519`, matching `.pub`, `.ssh/`) — use Actions secrets
 - DB/search/queue dumps, HAR/CI/deploy logs, heap/core dumps with PII/secrets
 
@@ -63,6 +74,8 @@ Do **not** place real people or secret files under tracked `data/`, `tests/`,
 
 - Do **not** search, open, or print SSH/VPS/deploy keys (`id_ed25519`, `.pub`,
   `.ssh/`), live `.env`, or cloud credential JSON
+- Do **not** search for, open, or print PPK/PEM files; the guard may inspect
+  filenames only, and the files must remain outside the repo entirely
 - Deploy auth belongs in GitHub Actions secrets / local SSH agent — never git
 - If keys are tracked: untrack + rotate guidance only — do not load key contents
 ```
@@ -100,6 +113,7 @@ Sensitive-data section only (if you already have a PR template):
 ## Sensitive data / security
 
 - [ ] No real people-data files, credentials, `bak/`, or hard-coded real PII
+- [ ] No PPK/PEM files anywhere in the working tree, index, or Git history
 - [ ] Sensitive operational files stay in gitignored local storage (not git)
 - [ ] New/changed tests & seeders use `Sample…` / `Test…` / Faker only
 - [ ] No real/ops emails or names hardcoded where they become DB rows — env/private storage only
@@ -123,7 +137,8 @@ Reuse the same `AGENTS.md` sensitive-data section (or this short form) in
 ## Sensitive data
 
 Never add real people data or credentials to the repository. Prefer gitignored
-local storage for imports and dumps. Tests and seeders must use fictional
+local storage for imports and dumps. PPK/PEM files must remain entirely outside
+the repository. Tests and seeders must use fictional
 `Sample…` / `Test…` identities or Faker. DB-bound emails/names belong in env
 or private storage (not hardcoded in committed source). Never log passwords,
 PINs, tokens, national IDs, or phone numbers. If secrets leak: rotate and

@@ -26,7 +26,7 @@ treat it as sensitive.
 | Passwords, password hashes (even “test” copies of prod), PINs, recovery codes | Fake only |
 | Session cookies, JWT, refresh tokens, CSRF secrets | |
 | API keys, webhook secrets, OAuth client secrets | Placeholders in `.env.example` |
-| Private keys (`*.pem`, `*.key`, `id_rsa`, `id_ed25519`), client certs, PKCS12 | |
+| Private keys (`*.pem`, `*.ppk`, `*.key`, `id_rsa`, `id_ed25519`), client certs, PKCS12 | PPK/PEM files are forbidden anywhere in the repository, even if ignored or public |
 | SSH **public** keys that belong with local/deploy identities (`id_ed25519.pub`, deploy `*.pub`) | Do not commit “just the .pub” — store deploy material in GitHub Actions secrets. **Agents must skip** reading/searching these files |
 | Cloud credential JSON / INI (AWS, GCP, Azure, etc.) | |
 | MFA seeds / TOTP secrets, SSH host keys | |
@@ -106,7 +106,7 @@ Treat as **guilty until proven anonymized** when tracked under app trees:
 .xlsx .xls .xlsm .ods .csv .tsv
 .sql .dump .backup .bak .parquet .avro
 .env .env.*  (except .env.example)
-.pem .key .p12 .pfx
+.pem .ppk .key .p12 .pfx
 id_rsa  id_rsa.pub  id_ed25519  id_ed25519.pub  *_ed25519  *_ed25519.pub
 deploy_key  deploy_key.pub  vps_key  vps_key.pub
 *credentials*.json  *service*account*.json  *.kubeconfig
@@ -163,3 +163,6 @@ Does committed source hardcode emails/names that become DB rows or identify real
   ├─ fictional Sample… / @example.com demo defaults → OK
   └─ “password is from env but email is still a hardcoded ops literal” → still reject the email
 ```
+
+PPK and PEM are stricter than ordinary private storage: keep those files
+entirely outside the repository, including gitignored directories.
