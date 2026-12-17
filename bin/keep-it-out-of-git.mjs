@@ -217,10 +217,13 @@ ${storageLine}
 
 - Path check: \`bash scripts/check-sensitive-paths.sh\` (Git Bash/WSL on Windows)
 - Secret scan: gitleaks (see \`gitleaks.toml\` / CI) when present
+- PPK/PEM files must stay entirely outside this repo, including ignored folders;
+  add case-insensitive \`.gitignore\` patterns for both extensions as a backstop only
 - Never commit SSH/VPS/deploy keys (\`id_ed25519\`, \`.pub\`, \`.ssh/\`) — use Actions secrets
 - **Agents must skip** user-private keys: do not search, open, or print
-  \`id_ed25519\` / \`.pub\` / \`.ssh/\` / live \`.env\` / cloud cred JSON. Point to
-  Actions secret **names** only — never ask the user to paste private key material
+  \`id_ed25519\` / \`.pub\` / \`.ssh/\` / \`*.ppk\` / \`*.pem\` / live \`.env\` /
+  cloud cred JSON. Point to Actions secret **names** only — never ask the user
+  to paste private key material
 - Skills: \`.agents/skills/\` (optional \`.cursor/skills/\`)
 
 ### Safe demo data
@@ -290,7 +293,8 @@ ${skippedList}
    Init never rewrites app seeders.
 8. **Copilot** — Follow \`.github/copilot-instructions.md\` Keepit block.
 9. **User-private keys** — Never hunt/open/print SSH/VPS/deploy keys (\`id_ed25519\`,
-   \`.pub\`, \`.ssh/\`) or live \`.env\` / cloud creds. Skip; use Actions secret names only.
+   \`.pub\`, \`.ssh/\`, \`*.ppk\`, \`*.pem\`) or live \`.env\` / cloud creds. Keep
+   PPK/PEM outside the repo; skip contents and use Actions secret names only.
 10. **Commit** — \`git add\` + PR; ask before force-overwriting tuned files.
 
 ## Skills to read
@@ -374,7 +378,8 @@ Bootstrap may be incomplete if this repo already had AGENTS/CI/gitleaks.
    sensitive-path-guard, gitleaks-guard). Read those SKILL.md files when relevant.
 5. Ask before overwriting human-tuned AGENTS/CI/gitleaks.
 6. **User-private keys:** never search/open/print \`id_ed25519\`, \`.pub\`, \`.ssh/\`,
-   live \`.env\`, or cloud cred JSON. Deploy auth stays in GitHub Actions secrets.
+   \`*.ppk\`, \`*.pem\`, live \`.env\`, or cloud cred JSON. Keep PPK/PEM outside
+   the repo; deploy auth stays in GitHub Actions secrets.
 ${COPILOT_MARKER_END}
 `;
 }
@@ -402,6 +407,12 @@ paths = [
   '''gitleaks\\.toml''',
   '''\\.env\\.example''',
 ]
+
+[[rules]]
+id = "putty-private-key"
+description = "PuTTY private key material"
+regex = '''PuTTY-User-Key-File-[0-9]+:'''
+keywords = ["PuTTY-User-Key-File-"]
 `;
 }
 
