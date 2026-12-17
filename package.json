@@ -1,6 +1,6 @@
 {
   "name": "@sultonisky/keepit",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "description": "Keep people data and secrets out of git — agent skills + project installer",
   "license": "MIT",
   "type": "module",
@@ -16,6 +16,7 @@
     "safe-demo-data",
     "sensitive-path-guard",
     "gitleaks-guard",
+    "server-credentials",
     "templates",
     "docs/pre-publish-checklist.md",
     "install.sh",
