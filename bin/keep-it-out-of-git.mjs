@@ -19,6 +19,7 @@ const SKILLS = [
   "safe-demo-data",
   "sensitive-path-guard",
   "gitleaks-guard",
+  "server-credentials",
 ];
 
 const AGENTS_MARKER_START = "<!-- keep-it-out-of-git:start -->";
@@ -205,7 +206,10 @@ the coding agent for **this repo** must complete project-specific setup:
    supplies DB identities (fictional rows, production refuse, passwords +
    DB-bound emails/names from env/private storage — not hardcoded literals) —
    do not assume demo data was fixed by init
-7. Ask the human before overwriting existing AGENTS/CI/gitleaks they already tuned
+7. Read \`.agents/skills/server-credentials/SKILL.md\`; keep VPS/server passwords,
+   private keys, tokens, and DB credentials out of source, deployment files, CI,
+   containers, and docs. Reference approved secret names only.
+8. Ask the human before overwriting existing AGENTS/CI/gitleaks they already tuned
 
 ### Private storage (not git)
 
@@ -220,6 +224,9 @@ ${storageLine}
 - PPK/PEM files must stay entirely outside this repo, including ignored folders;
   add case-insensitive \`.gitignore\` patterns for both extensions as a backstop only
 - Never commit SSH/VPS/deploy keys (\`id_ed25519\`, \`.pub\`, \`.ssh/\`) — use Actions secrets
+- Never hardcode VPS/server passwords, private keys, tokens, or DB credentials in
+  app/deploy files, CI, containers, or docs. Reference approved secret names;
+  see \`.agents/skills/server-credentials/SKILL.md\`.
 - **Agents must skip** user-private keys: do not search, open, or print
   \`id_ed25519\` / \`.pub\` / \`.ssh/\` / \`*.ppk\` / \`*.pem\` / live \`.env\` /
   cloud cred JSON. Point to Actions secret **names** only — never ask the user
@@ -295,7 +302,10 @@ ${skippedList}
 9. **User-private keys** — Never hunt/open/print SSH/VPS/deploy keys (\`id_ed25519\`,
    \`.pub\`, \`.ssh/\`, \`*.ppk\`, \`*.pem\`) or live \`.env\` / cloud creds. Keep
    PPK/PEM outside the repo; skip contents and use Actions secret names only.
-10. **Commit** — \`git add\` + PR; ask before force-overwriting tuned files.
+10. **Server credentials** — Read \`.agents/skills/server-credentials/SKILL.md\`;
+    never hardcode access secrets in app/deploy files, CI, containers, or docs.
+    Reference approved secret names and avoid echo/CLI exposure.
+11. **Commit** — \`git add\` + PR; ask before force-overwriting tuned files.
 
 ## Skills to read
 
@@ -303,6 +313,7 @@ ${skippedList}
 - \`.agents/skills/safe-demo-data/SKILL.md\`
 - \`.agents/skills/sensitive-path-guard/SKILL.md\`
 - \`.agents/skills/gitleaks-guard/SKILL.md\`
+- \`.agents/skills/server-credentials/SKILL.md\`
 
 Pack upstream: https://github.com/Sultonisky/keepit
 `;
@@ -375,11 +386,15 @@ Bootstrap may be incomplete if this repo already had AGENTS/CI/gitleaks.
    gitleaks, CI wiring into *existing* workflows if present, safe-demo-data for
    seeders and any source that hardcodes DB-bound emails/names.
 4. Skills live under \`.agents/skills/\` (sensitive-data-git, safe-demo-data,
-   sensitive-path-guard, gitleaks-guard). Read those SKILL.md files when relevant.
+   sensitive-path-guard, gitleaks-guard, server-credentials). Read those SKILL.md
+   files when relevant.
 5. Ask before overwriting human-tuned AGENTS/CI/gitleaks.
 6. **User-private keys:** never search/open/print \`id_ed25519\`, \`.pub\`, \`.ssh/\`,
    \`*.ppk\`, \`*.pem\`, live \`.env\`, or cloud cred JSON. Keep PPK/PEM outside
    the repo; deploy auth stays in GitHub Actions secrets.
+7. **Server credentials:** never hardcode VPS/server passwords, private keys,
+   tokens, or DB credentials in source/config/deployment files. Reference approved
+   secret names only; never echo or pass values as CLI arguments.
 ${COPILOT_MARKER_END}
 `;
 }
@@ -491,6 +506,7 @@ function writeInstallJson(target, { minimal, written, skipped, dryRun, version }
       ".agents/skills/safe-demo-data/SKILL.md",
       ".agents/skills/sensitive-path-guard/SKILL.md",
       ".agents/skills/gitleaks-guard/SKILL.md",
+      ".agents/skills/server-credentials/SKILL.md",
       "scripts/check-sensitive-paths.sh",
       "gitleaks.toml",
       ".github/workflows/sensitive-data.yml",
