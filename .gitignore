@@ -13,6 +13,7 @@ Desktop.ini
 .env.*
 !.env.example
 *.pem
+*.ppk
 *.key
 *.p12
 *.pfx

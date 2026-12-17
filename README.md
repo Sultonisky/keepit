@@ -85,7 +85,7 @@ scratch.
 | `.agents/skills/*` | Four skills agents can load |
 | `scripts/check-sensitive-paths.sh` | Tracked-path blocklist (`.env`, dumps, private dirs, …) |
 | `AGENTS.md` block | Documented private path + guard checklist |
-| `.github/copilot-instructions.md` block | Copilot discovery (Copilot often ignores `.agents/`) |
+| `.github/copilot-instructions.md` block | Copilot-specific repository instructions and policy wiring |
 | `gitleaks.toml` | Secret **content** scan config |
 | `.github/workflows/sensitive-data.yml` | Additive CI job (does **not** rewrite existing `ci-cd.yml`) |
 | `.agents/keep-it-out-of-git.POST_INSTALL.md` | Checklist for your coding agent to finish wiring |
