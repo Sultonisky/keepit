@@ -2,3 +2,16 @@ title = "Keepit"
 
 [extend]
 useDefault = true
+
+[allowlist]
+description = "Non-secret scanner configuration"
+paths = [
+  '''gitleaks\.toml''',
+  '''\.env\.example''',
+]
+
+[[rules]]
+id = "putty-private-key"
+description = "PuTTY private key material"
+regex = '''PuTTY-User-Key-File-[0-9]+:'''
+keywords = ["PuTTY-User-Key-File-"]
