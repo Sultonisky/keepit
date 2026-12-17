@@ -222,6 +222,7 @@ Sibling skills:
 
 - [`sensitive-path-guard`](../sensitive-path-guard/SKILL.md) — `check-sensitive-paths.sh`
 - [`gitleaks-guard`](../gitleaks-guard/SKILL.md) — gitleaks config + CI
+- [`server-credentials`](../server-credentials/SKILL.md) — VPS/server credential handling
 
 ## Install into a repo
 
