@@ -13,7 +13,9 @@ Desktop.ini
 .env.*
 !.env.example
 *.pem
+*.[Pp][Ee][Mm]
 *.ppk
+*.[Pp][Pp][Kk]
 *.key
 *.p12
 *.pfx

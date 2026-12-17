@@ -83,7 +83,7 @@ scratch.
 | Written | You get |
 |---|---|
 | `.agents/skills/*` | Four skills agents can load |
-| `scripts/check-sensitive-paths.sh` | Tracked-path blocklist (`.env`, dumps, private dirs, …) |
+| `scripts/check-sensitive-paths.sh` | Tracked-path blocklist plus PPK/PEM filename checks across the working tree and Git history |
 | `AGENTS.md` block | Documented private path + guard checklist |
 | `.github/copilot-instructions.md` block | Copilot-specific repository instructions and policy wiring |
 | `gitleaks.toml` | Secret **content** scan config |
@@ -112,7 +112,7 @@ flowchart TB
     B["safe-demo-data<br/>SAFE IN: fictional seeders + env guards"]
   end
   subgraph enforce ["Enforcement — fail closed"]
-    C["sensitive-path-guard<br/>block bad tracked paths"]
+    C["sensitive-path-guard<br/>block tracked paths + PPK/PEM names"]
     D["gitleaks-guard<br/>scan secret-shaped content"]
   end
   A --> C
@@ -125,7 +125,7 @@ flowchart TB
 |---|---|
 | [`sensitive-data-git`](./sensitive-data-git/) | What stays **out**; private storage; catalog; log redaction |
 | [`safe-demo-data`](./safe-demo-data/) | What may stay **in**: seeders/factories/fixtures with guards |
-| [`sensitive-path-guard`](./sensitive-path-guard/) | `check-sensitive-paths.sh` tracked-path blocklist |
+| [`sensitive-path-guard`](./sensitive-path-guard/) | `check-sensitive-paths.sh` tracked-path blocklist + PPK/PEM checks |
 | [`gitleaks-guard`](./gitleaks-guard/) | gitleaks config, CI, allowlist hygiene, triage |
 
 Predictive across domains (identity, auth, finance, health, CRM, education,
