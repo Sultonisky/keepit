@@ -2,7 +2,8 @@
 name: gitleaks-guard
 description: >-
   Set up and operate gitleaks secret scanning: gitleaks.toml, CI job, local
-  detect/protect commands, allowlist hygiene, and finding triage. Use when
+  detect/protect commands, including PuTTY/PPK key markers, allowlist hygiene,
+  and finding triage. Use when
   adding secret scanning, fixing gitleaks CI failures, editing allowlists,
   reviewing leaked credentials, or pairing with sensitive-data / path-blocklist
   guards. Complements the sensitive-data-git skill.
@@ -37,13 +38,16 @@ see [`sensitive-catalog.md`](../sensitive-data-git/sensitive-catalog.md).
 6. **Do not weaken guards** without an explicit user request.
 7. **On real leak:** rotate/revoke, remove from tree, stop. Do not rewrite history
    unless the user explicitly asks.
+8. Configure a rule for PuTTY private-key markers and keep PPK/PEM files
+   entirely outside the repository; path checks must include ignored/untracked
+   filenames and reachable history.
 
 ## Relationship to sibling skills
 
 | Guard | Catches |
 |---|---|
 | [`sensitive-path-guard`](../sensitive-path-guard/SKILL.md) | Tracked dumps, `.env`, people xlsx/csv under bad paths |
-| This skill (gitleaks) | API keys, tokens, private keys (incl. OpenSSH/`ed25519` bodies), high-entropy secrets |
+| This skill (gitleaks) | API keys, tokens, private keys (incl. OpenSSH/`ed25519` bodies), PuTTY key markers, high-entropy secrets |
 | [`sensitive-data-git`](../sensitive-data-git/SKILL.md) + [`safe-demo-data`](../safe-demo-data/SKILL.md) | Policy + anonymized fixtures; **manual** review for plain emails/names hardcoded in committed source (gitleaks usually will not flag them) |
 
 Use all three when possible. Do not treat a green gitleaks run as proof that
@@ -65,6 +69,12 @@ paths = [
   '''gitleaks\.toml''',
   '''\.env\.example''',
 ]
+
+[[rules]]
+id = "putty-private-key"
+description = "PuTTY private key material"
+regex = '''PuTTY-User-Key-File-[0-9]+:'''
+keywords = ["PuTTY-User-Key-File-"]
 ```
 
 Add path allowlist entries only for tracked files that are intentionally
@@ -119,7 +129,8 @@ or a short comment in the PR.
 
 ## Triage workflow
 
-1. Read the finding (rule, file, line) — values should be redacted in CI logs
+1. Read the finding (rule, file, line) — values should be redacted in CI logs.
+   For any private-key finding, do not open the file; use scanner metadata only.
 2. Classify:
    - **Real secret** → rotate/revoke, remove from tree, ensure `.gitignore`, re-scan
    - **Placeholder / fake** → replace with obvious fake (`YOUR_API_KEY=`, `sk_test_…`

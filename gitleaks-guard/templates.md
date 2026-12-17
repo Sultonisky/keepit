@@ -18,7 +18,17 @@ paths = [
   # '''tests/Fixtures/.*''',          # only if fixtures are anonymized + fake
   # '''docs/examples/.*\.md''',        # only if example secrets are placeholders
 ]
+
+[[rules]]
+id = "putty-private-key"
+description = "PuTTY private key material"
+regex = '''PuTTY-User-Key-File-[0-9]+:'''
+keywords = ["PuTTY-User-Key-File-"]
 ```
+
+The custom rule catches PPK key material even if someone renames the file.
+Keep actual PPK/PEM files outside the repository; the path guard separately
+blocks those extensions in the working tree and reachable Git history.
 
 ### Allowlist with intentional test stubs
 
