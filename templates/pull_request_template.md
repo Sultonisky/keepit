@@ -31,6 +31,8 @@
 
 - [ ] No real people-data, financial/health dumps, credentials, `bak/`, or hard-coded real PII
 - [ ] No SSH/VPS/deploy keys in git (`id_ed25519`, `.pub`, `.ssh/` — use Actions secrets)
+- [ ] No PPK/PEM files anywhere in the working tree, Git index, or Git history
+- [ ] No VPS/server passwords, private keys, tokens, or DB credentials hardcoded
 - [ ] Sensitive operational files stay in gitignored private storage (not git)
 - [ ] New/changed tests & seeders use `Sample…` / `Test…` / Faker only
 - [ ] Demo seeders refuse production; bootstrap secrets come from env/config
